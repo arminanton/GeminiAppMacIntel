@@ -1,0 +1,5 @@
+SessionID,ObservedProduct,ObservedVersion,HostMachine,CPUArchitecture,macOSVersion,FeatureArea,StepID,Action,Expected,Observed,Result,ScreenshotFiles,RecordingFiles,LogFiles,TraceFiles,Notes,ParityImpact,FollowUpNeeded
+SESSION-001,OfficialGemini,1.49.2.233,AppleSiliconReference,arm64,Tahoe 26.x,Install,GS-010,Install and first launch the app,Installer completes and app launches,,NOT TESTED,,,,,,high,yes
+SESSION-001,OfficialGemini,1.49.2.233,AppleSiliconReference,arm64,Tahoe 26.x,Windowing,GS-026,Open mini chat from official launcher shortcut,Mini chat opens as floating window,,NOT TESTED,,,,,,high,yes
+SESSION-001,GeminiIntel,local-debug,IntelTahoeBuildHost,x86_64,Tahoe 26.x,Build,GI-010,Debug build GeminiIntel scheme,Build succeeds,,NOT TESTED,,,,,,high,no
+SESSION-001,GeminiIntel,local-debug,IntelTahoeBuildHost,x86_64,Tahoe 26.x,ChatFlow,GI-021,Launch with prefill text and press Send,User message and assistant stub response appear,,NOT TESTED,,,,,,medium,no

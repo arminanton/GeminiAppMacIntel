@@ -1,0 +1,18 @@
+TestID,Layer,Automation,Area,Title,TargetOrDoc,PrimaryCommandOrPath,ExpectedEvidence,ReleaseBlocking
+A-001,Static,yes,ProjectGeneration,XcodeGen generation succeeds,Makefile / project.yml,make bootstrap,Generated xcodeproj,yes
+U-001,Unit,yes,Routes,Observed routes remain stable,GeminiIntelUnitTests/AppRouteTests.swift,make test-unit,xcresult + pass,yes
+U-002,Unit,yes,Manifest,Native messaging manifest template remains valid,GeminiIntelUnitTests/ManifestAndRPCSurfaceTests.swift,make test-unit,xcresult + pass,yes
+U-003,Unit,yes,ConsentStore,Consent store initializes and persists,GeminiIntelUnitTests/ToolConsentStoreTests.swift,make test-unit,xcresult + pass,yes
+U-004,Unit,yes,ChatStore,ChatStore appends/reorders correctly,GeminiIntelUnitTests/ChatStoreTests.swift,make test-unit,xcresult + pass,yes
+U-005,Unit,yes,ChatViewModel,Send flow updates store and UI-facing state,GeminiIntelUnitTests/ChatViewModelTests.swift,make test-unit,xcresult + pass,yes
+I-001,Integration,yes,BrowserContext,Browser context persists to disk,GeminiIntelIntegrationTests/BrowserContextPersistenceIntegrationTests.swift,make test-integration,xcresult + created files,yes
+I-002,Integration,yes,NativeMessaging,Manifest installation writes valid JSON,GeminiIntelIntegrationTests/BrowserServiceIntegrationTests.swift,make test-integration,xcresult + manifest JSON,yes
+I-003,Integration,yes,ChatWorkflow,Chat workflow works end-to-end in stub flow,GeminiIntelIntegrationTests/ChatWorkflowIntegrationTests.swift,make test-integration,xcresult + pass,yes
+L-001,Unit,yes,Launcher,Shortcut descriptor maps modifiers correctly,GeminiIntelLauncherUnitTests/ShortcutDescriptorTests.swift,make test-unit,xcresult + pass,yes
+L-002,Unit,yes,Launcher,Launcher notifications remain stable,GeminiIntelLauncherUnitTests/LauncherNotificationTests.swift,make test-unit,xcresult + pass,yes
+UI-001,UI,yes,MainWindow,Main app window launches and send flow works,GeminiIntelUITests/GeminiIntelUITests.swift,make test-ui,xcresult + screenshots/recording,yes
+UI-002,UI,yes,MiniChat,Mini chat window launches,GeminiIntelUITests/GeminiIntelUITests.swift,make test-ui,xcresult + screenshots/recording,yes
+M-001,Manual,no,Permissions,Accessibility permission flow,Docs/14_Manual_Smoke_Test_Checklist.md,manual,Screenshot + notes,yes
+M-002,Manual,no,Permissions,Screen recording permission flow,Docs/14_Manual_Smoke_Test_Checklist.md,manual,Screenshot + notes,yes
+M-003,Manual,no,Launcher,Launcher/helper behavior,Docs/14_Manual_Smoke_Test_Checklist.md,manual,Screenshot + notes,yes
+P-001,Parity,no,OfficialApp,Observe latest official Gemini release on Apple Silicon,Docs/12_Official_Gemini_Apple_Silicon_Observation_Playbook.md,manual,Workbook + screenshots + logs,yes

@@ -1,0 +1,10 @@
+
+{
+  "name": "__HOST_NAME__",
+  "description": "Native helper process for the GeminiIntel browser companion component extension.",
+  "path": "__BINARY_PATH__",
+  "type": "stdio",
+  "allowed_origins": [
+    "__ALLOWED_ORIGIN__"
+  ]
+}

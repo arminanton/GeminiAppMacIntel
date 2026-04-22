@@ -1,0 +1,140 @@
+name: GeminiIntelBlueprint
+options:
+  minimumXcodeGenVersion: 2.39.0
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: 5.10
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    GENERATE_INFOPLIST_FILE: NO
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  GeminiIntel:
+    type: application
+    platform: macOS
+    deploymentTarget: "13.0"
+    info:
+      path: Config/GeminiIntel-Info.plist
+    entitlements:
+      path: Config/GeminiIntel.entitlements
+    sources:
+      - path: Sources/GeminiIntelApp
+      - path: Sources/Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.GeminiIntel
+        PRODUCT_NAME: GeminiIntel
+
+  GeminiIntelLauncher:
+    type: application
+    platform: macOS
+    deploymentTarget: "13.0"
+    info:
+      path: Config/GeminiIntelLauncher-Info.plist
+    entitlements:
+      path: Config/GeminiIntelLauncher.entitlements
+    sources:
+      - path: Sources/GeminiIntelLauncher
+      - path: Sources/Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.GeminiIntel.launcher
+        PRODUCT_NAME: GeminiIntelLauncher
+
+  GeminiIntelUnitTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "13.0"
+    sources:
+      - path: Tests/GeminiIntelUnitTests
+    dependencies:
+      - target: GeminiIntel
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.GeminiIntel.tests
+        PRODUCT_NAME: GeminiIntelUnitTests
+        GENERATE_INFOPLIST_FILE: YES
+
+  GeminiIntelIntegrationTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "13.0"
+    sources:
+      - path: Tests/GeminiIntelIntegrationTests
+    dependencies:
+      - target: GeminiIntel
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.GeminiIntel.integrationtests
+        PRODUCT_NAME: GeminiIntelIntegrationTests
+        GENERATE_INFOPLIST_FILE: YES
+
+  GeminiIntelLauncherUnitTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "13.0"
+    sources:
+      - path: Tests/GeminiIntelLauncherUnitTests
+    dependencies:
+      - target: GeminiIntelLauncher
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.GeminiIntel.launcher.tests
+        PRODUCT_NAME: GeminiIntelLauncherUnitTests
+        GENERATE_INFOPLIST_FILE: YES
+
+  GeminiIntelUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    deploymentTarget: "13.0"
+    sources:
+      - path: Tests/GeminiIntelUITests
+    dependencies:
+      - target: GeminiIntel
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.GeminiIntel.uitests
+        PRODUCT_NAME: GeminiIntelUITests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  GeminiIntel:
+    build:
+      targets:
+        GeminiIntel: all
+        GeminiIntelLauncher: build
+        GeminiIntelUnitTests: build
+        GeminiIntelIntegrationTests: build
+        GeminiIntelLauncherUnitTests: build
+        GeminiIntelUITests: build
+    test:
+      config: Debug
+      gatherCoverageData: true
+      captureScreenshotsAutomatically: true
+      preferredScreenCaptureFormat: screenRecording
+      targets:
+        - name: GeminiIntelUnitTests
+          parallelizable: true
+          randomExecutionOrder: true
+        - name: GeminiIntelIntegrationTests
+          parallelizable: false
+          randomExecutionOrder: false
+        - name: GeminiIntelLauncherUnitTests
+          parallelizable: true
+          randomExecutionOrder: true
+        - name: GeminiIntelUITests
+          parallelizable: false
+          randomExecutionOrder: false
+
+  GeminiIntelLauncher:
+    build:
+      targets:
+        GeminiIntelLauncher: all
+        GeminiIntelLauncherUnitTests: build
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - name: GeminiIntelLauncherUnitTests
